@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "The Herzog–Schönheim conjecture for groups with at most five distinct prime divisors"
+  description: >-
+    Let G be a finite group whose order has at most five distinct prime
+    divisors. In every partition of G into finitely many left cosets gᵢHᵢ
+    of subgroups, with at least two parts, two different positions i and j
+    have equal indices [G : Hᵢ] = [G : Hⱼ]. There is no bound on prime
+    exponents and no solvability assumption. For any group G, possibly
+    infinite, if a finite partition into at least two left cosets has
+    pairwise distinct subgroup indices, let N be the intersection of the
+    normal cores of the Hᵢ in G. Then G/N is finite and its order has at
+    least six distinct prime divisors. Both proofs avoid the classification
+    of finite simple groups.
+  authors: ["Ali Uyar"]
+  responsible_maintainers: ["Ali Uyar"]
+  license: MIT
+
+classification:
+  arxiv: [math.GR, math.CO]
+  msc2020: ["20D60", "20B15"]
+
+sources:
+  - title: "The Herzog–Schönheim Conjecture for Groups with at Most Five Prime Divisors"
+    authors: ["Ali Uyar"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25139322"
+    location: "Version 2, Introduction, Theorem 94 and Corollary 94.1, and §20.1"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The proofs are drawn from the accompanying Lean source archive.
+      The independent Challenge repeats the statement definitions so that
+      the proof library has no dependency on its placeholders.
+      Author ORCID https://orcid.org/0009-0005-7490-8446
+  - title: "Erdős Problems, problem 274"
+    authors: ["Thomas F. Bloom"]
+    contributors:
+      - {name: "M. Herzog", role: "problem-proposer"}
+      - {name: "J. Schönheim", role: "problem-proposer"}
+    type: "web page"
+    id: "https://www.erdosproblems.com/274"
+    relationship: background
+    note: "The unrestricted coset partition question. The finite-group theorem addresses the five-prime case."
+  - title: "The Herzog–Schönheim conjecture for solvable groups"
+    authors: ["M. Menon"]
+    type: paper
+    id: "https://arxiv.org/abs/2611.11002"
+    relationship: background
+    note: "Localization at the largest prime and counting in a quotient inform the proof strategy."
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-02-000004&version=1"
+    relationship: independent
+    note: >-
+      Menon's formalization treats solvable groups. This development imports
+      none of its Lean code. The finite-group hypothesis here restricts the
+      number of distinct primes and allows nonsolvable groups.
+
+status:
+  scope: >-
+    Both named results are proved. The general Herzog–Schönheim conjecture
+    remains open. This comparison does not certify every intermediate claim
+    or Python calculation in the paper. No priority claim is made.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI coding agents directed by Ali Uyar assisted with mathematical
+        research, proof construction, finite verification, Lean formalization,
+        testing and exposition.
+    - method: agent
+      framework: Codex
+      tool_setup: >-
+        Prepared the standalone Challenge, source layout, documentation,
+        metadata, build checks and reusable workflow.
+  notes: "Only the two declarations in the independent Challenge use statement placeholders."
+fidelity:
+  divergences: >-
+    The subgroup and representative families are indexed by a finite type
+    with at least two elements. Each element belongs to exactly one left
+    coset. Repetition concerns positions, so equal subgroups are allowed.
+    The Lean proof uses alternative finite estimates and proves its own
+    table coverage. Neither conclusion has additional hypotheses.
+review:
+  status: self-assessed
+  notes: "AI-assisted internal review. Independent human peer review is pending."
+alignment:
+  namespace: HerzogSchonheim.Results
+  statements:
+    - source: "Theorem 94"
+      lean: HerzogSchonheim.Results.theorem94
+      module: Solution
+      status: proved
+    - source: "Corollary 94.1"
+      lean: HerzogSchonheim.Results.corollary941
+      module: Solution
+      status: proved
+acknowledgements: "Lean and Mathlib contributors and the authors of the mathematical sources above."
